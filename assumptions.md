@@ -3,6 +3,23 @@
 Kontekst, antakelse, beslutning, begrunnelse og oppfølging for valg som ikke er
 åpenbare fra koden. Nyeste først.
 
+## 2026-12-05 — Svarbildet vises bare når svaret avsløres
+
+- **Kontekst:** Noen kort trenger et bilde som hører til svaret, ikke til
+  spørsmålet. `imageUrl` vises sammen med spørsmålet og ville røpet svaret.
+- **Beslutning:** eget valgfritt felt `answerImageUrl`. Det vises i svarsteget,
+  under svaret og over «Forklar», og aldri i spørsmålssteget. Det er ikke med i
+  oppsummeringen ved poengtildeling, ikke merket på brettet og ikke telt blant
+  «Kort med bilde». Et kort uten svarbilde teller aldri som «Mangler».
+- **Bildet viker for svaret:** høyst 45vh, og det krymper (`min-h-0`) på en lav
+  skjerm i stedet for å skyve svaret ut av bildet.
+- **Risiko:** en fane som kjører koden fra før feltet fantes, kjenner det ikke.
+  Laster den quizen etter at et svarbilde er lagret og så lagrer en endring,
+  forsvinner svarbildene. Lagringskonflikten (409) stopper det vanlige
+  tilfellet; last åpne faner på nytt etter deploy.
+- **Oppfølging:** legg svarbildet til i oppsummeringen eller tekstimporten hvis
+  det savnes der.
+
 ## 2026-11-20 — Turregelen er en innstilling, med «laget som svarte riktig» som standard
 
 - **Kontekst:** Verten opplevde at markeringen av hvem som hadde turen «sto

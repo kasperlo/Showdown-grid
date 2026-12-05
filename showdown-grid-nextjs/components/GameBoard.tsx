@@ -3,7 +3,7 @@
 import { Fragment, useCallback, useState } from "react";
 import { useGameStore } from "@/utils/store";
 import { Image as ImageIcon, RotateCcw } from "lucide-react";
-import { isQuestionComplete } from "@/utils/quiz-template";
+import { isQuestionComplete, lastQuestionFor } from "@/utils/quiz-template";
 import type { Category, Question } from "@/utils/types";
 import {
   AlertDialog,
@@ -45,12 +45,13 @@ export function GameBoard() {
   const handleQuestionClick = useCallback(
     (category: Category, question: Question, questionIndex: number) => {
       if (question.answered || !category.id) return;
-      setLastQuestion({
-        ...question,
-        categoryId: category.id,
-        categoryName: category.name,
-        questionIndex,
-      });
+      setLastQuestion(
+        lastQuestionFor(
+          { id: category.id, name: category.name },
+          question,
+          questionIndex,
+        ),
+      );
     },
     [setLastQuestion],
   );

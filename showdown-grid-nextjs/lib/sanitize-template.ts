@@ -77,6 +77,7 @@ function sanitizeQuestion(input: unknown): Category["questions"] {
       code: str(raw.code).slice(0, 4000),
       explanation: str(raw.explanation).slice(0, 2000),
       imageUrl: str(raw.imageUrl).slice(0, 2000),
+      answerImageUrl: str(raw.answerImageUrl).slice(0, 2000),
       isJoker: raw.isJoker === true,
       jokerTask: str(raw.jokerTask).slice(0, 2000),
       // Null means "the quiz's own joker default".

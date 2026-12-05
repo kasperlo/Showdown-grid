@@ -18,6 +18,8 @@ export interface Question {
    */
   explanation?: string;
   imageUrl?: string;
+  /** Shown with the answer once it is revealed, never with the question. */
+  answerImageUrl?: string;
   answered: boolean;
   isJoker?: boolean;
   jokerTask?: string;
@@ -67,6 +69,7 @@ export interface LastQuestion {
   code?: string;
   explanation?: string;
   imageUrl?: string;
+  answerImageUrl?: string;
   answered?: boolean;
   isJoker?: boolean;
   jokerTask?: string;

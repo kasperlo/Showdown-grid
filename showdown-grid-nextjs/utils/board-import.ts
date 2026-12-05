@@ -232,6 +232,7 @@ function readCategory(category: Category): Category {
           code: String(question?.code ?? ""),
           explanation: String(question?.explanation ?? ""),
           imageUrl: String(question?.imageUrl ?? ""),
+          answerImageUrl: String(question?.answerImageUrl ?? ""),
           isJoker: question?.isJoker === true,
           jokerTask: String(question?.jokerTask ?? ""),
           jokerTimer: readSeconds(question?.jokerTimer, 1, 300) ?? null,

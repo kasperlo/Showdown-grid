@@ -149,6 +149,7 @@ describe("parseExportedBoard", () => {
               ...emptyQuestion(100),
               question: "Hva er ribbe?",
               answer: "Svinekjøtt",
+              answerImageUrl: "https://example.com/ribbe.jpg",
             },
             { ...emptyQuestion(200), isJoker: true, jokerTask: "Syng", jokerTimer: 30 },
           ],

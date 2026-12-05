@@ -67,6 +67,31 @@ describe("sanitizeQuizData", () => {
     expect(result.categories[0].questions[0].explanation).toBe("");
   });
 
+  it("keeps the answer image, capped, and stores a missing one as empty", () => {
+    const result = sanitizeQuizData({
+      categories: [
+        {
+          name: "Bilder",
+          questions: [
+            {
+              points: 100,
+              question: "Hvem er dette?",
+              answer: "Kari",
+              answerImageUrl: "https://example.com/kari.jpg",
+            },
+            { points: 200, answerImageUrl: "u".repeat(3000) },
+            { points: 300 },
+          ],
+        },
+      ],
+    });
+
+    const [kept, capped, missing] = result.categories[0].questions;
+    expect(kept.answerImageUrl).toBe("https://example.com/kari.jpg");
+    expect(capped.answerImageUrl).toHaveLength(2000);
+    expect(missing.answerImageUrl).toBe("");
+  });
+
   it("returns an empty board for a missing payload", () => {
     expect(sanitizeQuizData(undefined)).toEqual({
       categories: [],

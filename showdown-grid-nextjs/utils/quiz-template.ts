@@ -2,6 +2,7 @@ import { cardStatus } from "./card-status";
 import type {
   AdjustmentEntry,
   Category,
+  LastQuestion,
   LiveGameState,
   LiveTeam,
   Question,
@@ -30,6 +31,7 @@ export function emptyQuestion(points: number): Question {
     code: "",
     explanation: "",
     imageUrl: "",
+    answerImageUrl: "",
     isJoker: false,
     jokerTask: "",
     jokerTimer: null,
@@ -125,6 +127,7 @@ export function extractTemplate(state: TemplateSource): QuizTemplate {
         code: q.code ?? "",
         explanation: q.explanation ?? "",
         imageUrl: q.imageUrl ?? "",
+        answerImageUrl: q.answerImageUrl ?? "",
         isJoker: Boolean(q.isJoker),
         jokerTask: q.jokerTask ?? "",
         jokerTimer: positiveSecondsOrNull(q.jokerTimer),
@@ -401,6 +404,20 @@ export function templateFingerprint(template: QuizTemplate): string {
  */
 export function isQuestionComplete(question: Question): boolean {
   return cardStatus(question) === "complete";
+}
+
+/** The card a round is played with. */
+export function lastQuestionFor(
+  category: { id: string; name: string },
+  question: Question,
+  questionIndex: number
+): LastQuestion {
+  return {
+    ...question,
+    categoryId: category.id,
+    categoryName: category.name,
+    questionIndex,
+  };
 }
 
 export function countQuestions(categories: Category[]): number {

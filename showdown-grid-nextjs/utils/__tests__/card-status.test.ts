@@ -70,6 +70,13 @@ describe("cardStatus", () => {
     expect(cardStatus(q({ code: "   ", answer: "1" }))).toBe("missing-question");
   });
 
+  it("never asks for an answer image", () => {
+    expect(cardStatus(q({ question: "Q", answer: "A" }))).toBe("complete");
+    expect(cardStatus(q({ answerImageUrl: "https://example.com/a.png" }))).toBe(
+      "empty"
+    );
+  });
+
   it("treats whitespace as empty", () => {
     expect(cardStatus(q({ question: "   ", answer: "\n" }))).toBe("empty");
   });
