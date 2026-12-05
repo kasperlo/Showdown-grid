@@ -2,7 +2,7 @@
 
 import { Fragment, useCallback, useState } from "react";
 import { useGameStore } from "@/utils/store";
-import { Image as ImageIcon, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { isQuestionComplete, lastQuestionFor } from "@/utils/quiz-template";
 import type { Category, Question } from "@/utils/types";
 import {
@@ -145,25 +145,9 @@ export function GameBoard() {
                       </span>
                     </button>
 
-                    {/* Markers sit outside the button: a button inside a button
-                        is invalid HTML and the inner one was unreachable by
-                        keyboard. */}
-                    <div className="pointer-events-none absolute left-1 top-1 flex gap-1">
-                      {/* Jokers are a surprise for the room, so the board never
-                          marks them; the host sees them in the editor. */}
-                      {question.imageUrl && !question.isJoker && (
-                        <span
-                          className="rounded-full bg-background/70 p-1"
-                          title="Har bilde"
-                        >
-                          <ImageIcon
-                            className="h-3 w-3 text-muted-foreground"
-                            aria-hidden
-                          />
-                          <span className="sr-only">Har bilde</span>
-                        </span>
-                      )}
-                    </div>
+                    {/* The board never marks jokers or images: the room would
+                        know something about a card before it is picked. The
+                        host sees both in the editor. */}
 
                     {answered && category.id && (
                       <button
