@@ -5,11 +5,13 @@ import {
   extractLiveState,
   extractTemplate,
   isQuestionComplete,
+  lastQuestionFor,
   liveStateFromRunState,
   mergeLiveIntoTemplate,
   templateFromQuizData,
   withCategoryIds,
 } from "../quiz-template";
+import { sanitizeQuizData } from "@/lib/sanitize-template";
 import type { Category, Team } from "../types";
 
 function board(): Category[] {
@@ -434,5 +436,45 @@ describe("quiz settings in the template", () => {
 
     expect(template.categories[0].questions[0].jokerTimer).toBeNull();
     expect(template.categories[1].questions[0].jokerTimer).toBe(15);
+  });
+});
+
+describe("the answer image", () => {
+  const meta2 = {
+    quizTitle: "Lagret",
+    quizDescription: "",
+    quizTimeLimit: null,
+    quizTheme: "classic" as const,
+    quizIsPublic: false,
+  };
+  const url = "https://example.com/svar.jpg";
+
+  it("survives save, server, load and reaches the round", () => {
+    const categories = board();
+    categories[0].questions[1].answerImageUrl = url;
+
+    const saved = sanitizeQuizData(
+      JSON.parse(JSON.stringify(extractTemplate({ categories, teams, ...meta })))
+    );
+    const loaded = templateFromQuizData(JSON.parse(JSON.stringify(saved)), meta2);
+    const merged = mergeLiveIntoTemplate(loaded, null);
+    const category = merged.categories[0];
+    const round = lastQuestionFor(
+      { id: category.id!, name: category.name },
+      category.questions[1],
+      1
+    );
+
+    expect(loaded.categories[0].questions[1].answerImageUrl).toBe(url);
+    expect(round.answerImageUrl).toBe(url);
+    expect(round.imageUrl).toBe("");
+  });
+
+  it("reads a quiz stored before answer images as having none", () => {
+    const template = templateFromQuizData({ categories: board() }, meta2);
+
+    expect(
+      template.categories.flatMap((c) => c.questions.map((q) => q.answerImageUrl))
+    ).toEqual(["", "", ""]);
   });
 });

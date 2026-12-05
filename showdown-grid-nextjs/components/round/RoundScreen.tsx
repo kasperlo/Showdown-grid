@@ -398,6 +398,17 @@ function AnswerStep() {
           {lastQuestion.answer || "(Ingen svartekst)"}
         </p>
       </div>
+      {lastQuestion.answerImageUrl?.trim() && (
+        // min-h-0 lets the image give up height before the answer is pushed
+        // off a short screen.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={lastQuestion.answerImageUrl}
+          alt="Bilde til svaret"
+          className="max-h-[45vh] min-h-0 max-w-full rounded-lg object-contain shadow-lg"
+          loading="eager"
+        />
+      )}
       {lastQuestion.explanation?.trim() &&
         (explained ? (
           <p className="whitespace-pre-wrap px-2 text-[clamp(0.9rem,2.2vh,1.2rem)] leading-snug text-muted-foreground">

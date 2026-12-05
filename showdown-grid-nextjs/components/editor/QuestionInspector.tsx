@@ -105,6 +105,7 @@ function InspectorBody() {
   const question = cardAt(categories, selectedCard);
   const counts = readiness(categories);
   const [imageOpen, setImageOpen] = useState(false);
+  const [answerImageOpen, setAnswerImageOpen] = useState(false);
   const [codeOpen, setCodeOpen] = useState(false);
   const [explanationOpen, setExplanationOpen] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -450,6 +451,19 @@ function InspectorBody() {
                   Bilde
                 </Button>
               )}
+
+              {question.answerImageUrl?.trim() || answerImageOpen ? null : (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="gap-2 text-muted-foreground"
+                  onClick={() => setAnswerImageOpen(true)}
+                  title="Et bilde som vises sammen med svaret når du avslører det"
+                >
+                  <ImagePlus className="h-4 w-4" />
+                  Svarbilde
+                </Button>
+              )}
             </div>
 
             {(question.imageUrl?.trim() || imageOpen) && (
@@ -457,6 +471,14 @@ function InspectorBody() {
                 value={question.imageUrl}
                 onChange={(url) => patch({ imageUrl: url })}
                 label="Bilde"
+              />
+            )}
+
+            {(question.answerImageUrl?.trim() || answerImageOpen) && (
+              <ImageUpload
+                value={question.answerImageUrl}
+                onChange={(url) => patch({ answerImageUrl: url })}
+                label="Svarbilde"
               />
             )}
           </>
