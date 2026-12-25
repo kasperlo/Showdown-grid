@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase";
 import { useGameStore } from "@/utils/store";
 import { useQueryClient } from "@tanstack/react-query";
-import { History, Library, LogIn, LogOut, User, UserPlus } from "lucide-react";
+import { Gamepad2, History, Library, LogIn, LogOut, User, UserPlus } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -89,6 +89,12 @@ export function UserMenu({ className }: { className?: string }) {
           <DropdownMenuItem onClick={() => router.push("/history")}>
             <History className="mr-2 h-4 w-4" />
             Historikk
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a href="https://spill.jeoparty.no/tv">
+              <Gamepad2 className="mr-2 h-4 w-4" />
+              Familiespill
+            </a>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
 
